@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dblue — Bespoke small-group travel</title>
+  <meta name="description" content="Dblue — luxury small-group journeys, curated stays and immersive local experiences." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #f6fbff;
+      --bg-2: linear-gradient(180deg,#f6fbff 0%, #e9f6ff 100%);
+      --muted: #6b8aa6;
+      --ink: #042936;
+      --accent: #0a84ff;
+      --accent-2: #0e6fbf;
+      --card: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 10px 30px rgba(11,25,45,0.08);
+      --radius: 16px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg-2);}
+    a{color:inherit}
+
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{position:sticky;top:18px;z-index:50}
+    .nav{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:12px;background:var(--card);backdrop-filter:blur(8px);border-radius:14px;box-shadow:var(--shadow)}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:800;font-size:20px;box-shadow:0 6px 20px rgba(10,100,255,0.12)}
+    .brand .title{line-height:1}
+    .brand .title .name{font-weight:700;font-size:18px}
+    .brand .title .tag{font-size:12px;color:var(--muted)}
+
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{font-weight:600;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:10px}
+    nav a:hover{color:var(--accent);background:rgba(10,132,255,0.06)}
+    .cta{padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(10,120,255,0.12)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;margin-top:28px}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.65));padding:34px;border-radius:18px;box-shadow:var(--shadow)}
+    h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1.05;margin:0 0 14px;color:var(--ink)}
+    p.lead{color:var(--muted);margin-bottom:20px;font-size:16px}
+    .hero-actions{display:flex;gap:12px;align-items:center}
+    .btn{padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;display:inline-block}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white}
+    .btn-ghost{border:1px solid rgba(6,50,80,0.06);background:transparent;color:var(--ink)}
+
+    /* Hero image stylings */
+    .hero-media{border-radius:16px;overflow:hidden;position:relative;height:420px;box-shadow:0 18px 50px rgba(12,30,60,0.12)}
+    .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%, rgba(6,40,60,0.08) 100%)}
+    .hero-media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);transition:transform 10s linear}
+    .hero-media img.loaded{transform:scale(1);filter:none;opacity:1}
+
+    /* Sections */
+    section{margin-top:34px}
+    .section-title{font-size:20px;font-weight:700;margin-bottom:14px}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border-radius:14px;padding:14px;overflow:hidden;box-shadow:var(--shadow)}
+    .dest{position:relative;border-radius:12px;overflow:hidden}
+    .dest img{width:100%;height:260px;object-fit:cover;display:block;filter:blur(8px);transform:scale(1.04);transition:filter .6s ease,transform .8s ease,opacity .6s ease;opacity:0}
+    .dest img.loaded{filter:none;transform:scale(1);opacity:1}
+    .dest .meta{position:absolute;left:16px;bottom:16px;color:white;font-weight:700;text-shadow:0 6px 26px rgba(0,0,0,0.55);font-size:16px}
+
+    /* Highlights */
+    .highlights{display:flex;gap:12px}
+    .pill{background:linear-gradient(90deg,#fff,#f8fbff);padding:12px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(8,30,60,0.04);flex:1}
+    .pill h4{margin:0 0 6px}
+    .muted{color:var(--muted)}
+
+    /* Testimonials */
+    .testi{display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#e6f2ff,#fff);display:grid;place-items:center;font-weight:700}
+
+    footer{margin-top:48px;padding:24px;text-align:center;color:var(--muted)}
+
+    /* Animations */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .logo{animation:floaty 6s ease-in-out infinite}
+
+    /* Utilities */
+    .muted-small{color:var(--muted);font-size:13px}
+    .text-right{display:flex;justify-content:flex-end}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">DB</div>
+          <div class="title">
+            <div class="name">Dblue</div>
+            <div class="tag">Luxury small-group travel</div>
+          </div>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="text-right">
+          <a class="cta" href="#contact">Plan a trip</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h1>Travel thoughtfully — journeys crafted for those who seek the exceptional.</h1>
+          <p class="lead">Bespoke small-group itineraries, carefully curated stays, local guides, and authentic moments — all designed with intention and care.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#destinations">Explore hand-picked trips</a>
+            <a class="btn btn-ghost" href="#contact">Request a bespoke quote</a>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px">
+            <div class="pill">
+              <h4>Intimate groups</h4>
+              <div class="muted-small">Max 10 guests per trip for a relaxed, personal rhythm.</div>
+            </div>
+            <div class="pill">
+              <h4>Handpicked stays</h4>
+              <div class="muted-small">Boutique hotels and local properties chosen for comfort & character.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;align-items:center;gap:12px">
+            <div class="avatar">S</div>
+            <div>
+              <div style="font-weight:700">Sofia V.</div>
+              <div class="muted-small">"A flawless trip — every detail felt personal. Highly recommend."</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media card" aria-hidden="true">
+          <img data-src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" alt="Ocean view with small boat" loading="lazy">
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-title">About Dblue</div>
+        <div class="card">
+          <p class="muted">Dblue curates immersive journeys that balance discovery and rest. Our small-group model ensures meaningful local connections while our team handles logistics so your experience feels effortless and refined.</p>
+        </div>
+      </section>
+
+      <section id="destinations">
+        <div class="section-title">Featured destinations</div>
+        <div class="grid">
+          <div class="card dest">
+            <img data-src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80" alt="Lisbon terracotta rooftops" loading="lazy">
+            <div class="meta">Lisbon, Portugal</div>
+          </div>
+
+          <div class="card dest">
+            <img data-src="https://images.unsplash.com/photo-1505765050665-3f6f8d5a7eee?auto=format&fit=crop&w=1400&q=80" alt="Tropical Bali coastline" loading="lazy">
+            <div class="meta">Bali, Indonesia</div>
+          </div>
+
+          <div class="card dest">
+            <img data-src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1400&q=80" alt="Santorini clifftop village" loading="lazy">
+            <div class="meta">Santorini, Greece</div>
+          </div>
+
+          <div class="card dest">
+            <img data-src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1400&q=80" alt="Iceland waterfall and mossy rocks" loading="lazy">
+            <div class="meta">Iceland</div>
+          </div>
+
+          <div class="card dest">
+            <img data-src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80" alt="Marrakech narrow blue alleys" loading="lazy">
+            <div class="meta">Marrakech, Morocco</div>
+          </div>
+
+          <div class="card dest">
+            <img data-src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1400&q=80" alt="Alpine village with lake and mountains" loading="lazy">
+            <div class="meta">Swiss Alps</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiences">
+        <div class="section-title">Signature experiences</div>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card">
+            <h4 style="margin:0 0 8px">Local culinary evenings</h4>
+            <p class="muted">Intimate dinners with chefs and families — recipes, stories and wine.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 8px">Guided natural wonders</h4>
+            <p class="muted">Private hikes and curated nature immersions guided by experts.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 8px">Cultural workshops</h4>
+            <p class="muted">Hands-on craft, music or culinary workshops led by local masters.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-title">Contact & inquiries</div>
+        <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <p style="margin:0 0 8px">For bespoke itineraries, group bookings, or partnerships:</p>
+            <p style="margin:0;font-weight:700">hello@dblue.com</p>
+            <p class="muted-small" style="margin-top:8px">We typically respond within 48 hours.</p>
+          </div>
+          <div style="min-width:220px;text-align:right">
+            <a class="btn btn-primary" href="mailto:hello@dblue.com">Email us</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © Dblue — handcrafted journeys • Built with care
+    </footer>
+  </div>
+
+  <script>
+    // Image loader: swap data-src -> src and add loaded class for smooth fade-in
+    (function(){
+      function loadImg(img){
+        var src = img.getAttribute('data-src');
+        if(!src) return;
+        img.src = src;
+        img.addEventListener('load', function(){ img.classList.add('loaded'); });
+      }
+      // progressive lazy load: try intersection observer
+      var imgs = document.querySelectorAll('img[data-src]');
+      if('IntersectionObserver' in window){
+        let io = new IntersectionObserver((entries, obs)=>{
+          entries.forEach(e=>{
+            if(e.isIntersecting){ loadImg(e.target); obs.unobserve(e.target); }
+          });
+        },{rootMargin:'200px'});
+        imgs.forEach(i=>io.observe(i));
+      } else { imgs.forEach(loadImg); }
+
+      // hero media gentle parallax on mouse move
+      var hero = document.querySelector('.hero-media');
+      if(hero){
+        hero.addEventListener('mousemove', function(e){
+          var rect = hero.getBoundingClientRect();
+          var dx = (e.clientX - rect.left)/rect.width - 0.5;
+          var dy = (e.clientY - rect.top)/rect.height - 0.5;
+          var img = hero.querySelector('img');
+          if(img) img.style.transform = 'scale(1.03) translate(' + (dx*8) + 'px,' + (dy*8) + 'px)';
+        });
+        hero.addEventListener('mouseleave', function(){
+          var img = hero.querySelector('img'); if(img) img.style.transform = '';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
